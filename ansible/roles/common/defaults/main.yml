@@ -150,16 +150,11 @@ borg_venv_path: /opt/borgmatic
 # Monitoring
 # =============================================================================
 
-# Ports for the exporters and prometheus, which all use host networking.
+# Ports for node_exporter and prometheus, which both use host networking.
 # Override these if the host already runs its own exporters on these ports.
 monitoring_node_exporter_port: 9100
 monitoring_prometheus_port: 9090
-monitoring_cadvisor_port: 8080
 
-# Whether to run cAdvisor for per-container metrics. It uses noticeably more CPU
-# than the other exporters, so is off by default; when off, any existing
-# cadvisor container is removed.
-monitoring_cadvisor: false
 
 # =============================================================================
 # Emails for failed cron jobs
@@ -207,10 +202,6 @@ cheminventory_cron_frequency: "11 6 * * *"
 # The datalab API that items are synced into; defaults to the host's api_url,
 # with https:// added if no scheme is given.
 cheminventory_datalab_api_url: "{{ api_url if api_url is match('^https?://') else 'https://' ~ api_url }}"
-
-# The version of the plugin image to run
-cheminventory_image: ghcr.io/datalab-industries/datalab-cheminventory-plugin
-cheminventory_image_version: v1.4.1
 
 # Directory for the sync's env file, which holds the API keys so that they do
 # not appear in the crontab
